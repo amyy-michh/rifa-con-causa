@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Rifa con Causa</title>
+
+    <!-- CONECTAMOS EL ARCHIVO DE DISEÑO -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     INICIO DE SESIÓN
+========================= -->
+
+<section id="loginScreen">
+
+    <div class="login-card">
+
+        <h1>Rifa con Causa</h1>
+
+        <p>Acceso para vendedores</p>
+
+
+        <div class="input-group">
+
+            <label>Usuario</label>
+
+           <input
+    type="email"
+    id="username"
+    placeholder="Ingresa tu correo electrónico"
+    autocomplete="email"
+>
+
+        </div>
+
+
+        <div class="input-group">
+
+            <label>Contraseña</label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Ingresa tu contraseña"
+            >
+
+        </div>
+
+
+        <button
+            class="login-button"
+            onclick="login()"
+        >
+            Entrar
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     PANEL DEL VENDEDOR
+========================= -->
+
+<section id="sellerScreen">
+
+    <div class="top-bar">
+
+        <h2>Rifa con Causa</h2>
+
+        <button
+            class="logout-button"
+            onclick="logout()"
+        >
+            Salir
+        </button>
+
+    </div>
+
+
+    <div class="welcome-card">
+
+        <h1>
+            Hola, <span id="sellerName">Amy</span> 👋
+        </h1>
+
+        <p>
+            Selecciona un número para registrar o consultar una venta.
+        </p>
+
+    </div>
+
+
+    <!-- CONTADORES -->
+
+    <div class="summary">
+
+        <div class="summary-card">
+
+            <span
+                class="summary-number"
+                id="availableCount"
+            >
+                60
+            </span>
+
+            <span class="summary-label">
+                Disponibles
+            </span>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <span
+                class="summary-number"
+                id="pendingCount"
+            >
+                0
+            </span>
+
+            <span class="summary-label">
+                Pendientes
+            </span>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <span
+                class="summary-number"
+                id="paidCount"
+            >
+                0
+            </span>
+
+            <span class="summary-label">
+                Pagados
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- LEYENDA -->
+
+    <div class="legend">
+
+        <div class="legend-item">
+
+            <div class="legend-color legend-available"></div>
+
+            Disponible
+
+        </div>
+
+
+        <div class="legend-item">
+
+            <div class="legend-color legend-pending"></div>
+
+            Pendiente
+
+        </div>
+
+
+        <div class="legend-item">
+
+            <div class="legend-color legend-paid"></div>
+
+            Pagado
+
+        </div>
+
+    </div>
+
+
+    <!-- TALONARIO -->
+
+    <div class="ticket-section">
+
+        <h2>Mi talonario</h2>
+
+        <p>
+            Toca cualquier número para consultar o modificar su estado.
+        </p>
+
+        <div id="ticketGrid"></div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     VENTANA DEL BOLETO
+========================= -->
+
+<div id="ticketModal">
+
+    <div class="modal-card">
+
+        <h2>
+            Boleto #<span id="selectedTicket"></span>
+        </h2>
+
+
+        <div class="input-group">
+
+            <label>Nombre del comprador</label>
+
+            <input
+                type="text"
+                id="buyerName"
+                placeholder="Ej. María González"
+            >
+
+        </div>
+
+
+        <div class="input-group">
+
+            <label>Teléfono</label>
+
+            <input
+                type="tel"
+                id="buyerPhone"
+                placeholder="Ej. 614 123 4567"
+            >
+
+        </div>
+
+
+        <div class="input-group">
+
+            <label>Estado del boleto</label>
+
+            <select id="ticketStatus">
+
+                <option value="pending">
+                    Pendiente de pago
+                </option>
+
+                <option value="paid">
+                    Pagado
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="modal-buttons">
+
+            <button
+                class="cancel-button"
+                onclick="closeModal()"
+            >
+                Cancelar
+            </button>
+
+
+            <button
+                class="save-button"
+                onclick="saveTicket()"
+            >
+                Guardar
+            </button>
+
+        </div>
+
+
+        <button
+            id="releaseButton"
+            class="release-button"
+            onclick="releaseTicket()"
+        >
+            Liberar número
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- CONECTAMOS EL ARCHIVO DE PROGRAMACIÓN -->
+
+<script type="module" src="./script.js"></script>
+
+
+
+<!-- MENÚ PARA ADMINISTRADORA-VENDEDORA -->
+<!-- Está fuera de ambos paneles para que no desaparezca -->
+
+<div id="adminSellerMenu"
+     class="admin-seller-menu"
+     style="display: none;">
+
+    <button type="button" id="showAdminPanel">
+        Administración
+    </button>
+
+    <button type="button" id="showMyTickets">
+        Mi talonario
+    </button>
+
+</div>
+
+
+<!-- PANEL DE ADMINISTRACIÓN -->
+
+<section id="adminScreen"
+         class="admin-screen"
+         style="display: none;">
+
+    <header class="admin-header">
+
+        <div>
+            <h1>Rifa con Causa</h1>
+            <p>Panel de administración</p>
+        </div>
+
+        <button class="admin-logout" onclick="logout()">
+            Cerrar sesión
+        </button>
+
+    </header>
+
+
+  <main class="admin-content">
+
+    <div class="admin-welcome">
+      <h2>¡Bienvenida!</h2>
+      <p>Consulta y administra la información de tu rifa.</p>
+    </div>
+
+    <!-- RESUMEN GENERAL -->
+    <h3>Resumen general</h3>
+
+    <div class="admin-stats">
+
+      <div class="admin-stat-card">
+        <span>Vendedores</span>
+        <strong id="adminSellersCount">—</strong>
+      </div>
+
+      <div class="admin-stat-card">
+        <span>Boletos disponibles</span>
+        <strong id="adminAvailableCount">—</strong>
+      </div>
+
+      <div class="admin-stat-card">
+        <span>Pagos pendientes</span>
+        <strong id="adminPendingCount">—</strong>
+      </div>
+
+      <div class="admin-stat-card">
+        <span>Boletos pagados</span>
+        <strong id="adminPaidCount">—</strong>
+      </div>
+
+    </div>
+
+    <!-- VENDEDORES -->
+    <section class="admin-section">
+      <div class="admin-section-title">
+        <h3>Mis vendedores</h3>
+      </div>
+
+      <div id="adminSellersList" class="admin-sellers-list">
+        <p class="admin-empty">
+          Aquí aparecerán los vendedores registrados.
+        </p>
+      </div>
+
+      
+<!-- DETALLE DEL TALONARIO -->
+<div id="adminTicketDetail"
+     class="admin-ticket-detail"
+     style="display: none;">
+
+    <div class="admin-detail-header">
+        <h3 id="adminSelectedSeller">Talonario</h3>
+
+        <button
+            type="button"
+            id="adminBackButton"
+            class="admin-back-button">
+            Volver a vendedores
+        </button>
+    </div>
+
+    <p id="adminTicketMessage">
+        Selecciona un vendedor para consultar sus boletos.
+    </p>
+
+    <div id="adminTicketGrid" class="admin-ticket-grid">
+    </div>
+
+    <div id="adminTicketInfo"
+         class="admin-ticket-info"
+         style="display: none;">
+    </div>
+
+</div>
+<!-- FIN DEL DETALLE -->
+
+    </section>
+
+    <!-- INFORMACIÓN -->
+    <section class="admin-section">
+      <h3>Control de la rifa</h3>
+      <p>
+        Desde aquí podrás supervisar los talonarios,
+        consultar compradores y revisar el estado
+        de los pagos.
+      </p>
+    </section>
+
+<!-- =========================
+     SORTEO DE LA RIFA
+========================= -->
+
+<section class="admin-section" id="raffleSection">
+
+    <h3>🎟️ Sorteo de la rifa</h3>
+
+    <p>
+        El sorteo se realizará únicamente entre
+        los boletos registrados como pagados.
+    </p>
+
+    <div class="raffle-card">
+
+        <h4>Primera etapa: Talonario ganador</h4>
+
+        <p id="raffleSellerResult">
+            Aún no se ha seleccionado un talonario.
+        </p>
+
+        <button type="button"
+                id="drawSellerButton"
+                disabled>
+            Sortear talonario
+        </button>
+
+    </div>
+
+    <div class="raffle-card">
+
+        <h4>Segunda etapa: Número ganador</h4>
+
+        <p id="raffleTicketResult">
+            Primero debe seleccionarse un talonario.
+        </p>
+
+        <button type="button"
+                id="drawTicketButton"
+                disabled>
+            Sortear número
+        </button>
+
+    </div>
+
+    <p id="raffleMessage">
+        El sorteo todavía no está habilitado.
+    </p>
+
+</section>
+
+  </main>
+
+</section>
+<!-- FIN DEL PANEL DE ADMINISTRACIÓN -->
+
+</body>
+
+</html>

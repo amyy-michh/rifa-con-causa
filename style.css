@@ -1,0 +1,804 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #222;
+    min-height: 100vh;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+
+/* =========================
+   LOGIN
+========================= */
+
+#loginScreen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.login-card {
+    background: white;
+    width: 100%;
+    max-width: 400px;
+    padding: 35px 25px;
+    border-radius: 20px;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.08);
+
+    text-align: center;
+}
+
+.login-card h1 {
+    margin-bottom: 10px;
+}
+
+.login-card > p {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+
+/* =========================
+   CAMPOS
+========================= */
+
+.input-group {
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 13px;
+
+    border:
+        1px solid #ddd;
+
+    border-radius: 10px;
+
+    outline: none;
+
+    background: white;
+}
+
+
+/* =========================
+   BOTÓN LOGIN
+========================= */
+
+.login-button {
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #222;
+    color: white;
+
+    cursor: pointer;
+
+    margin-top: 10px;
+}
+
+
+/* =========================
+   PANEL VENDEDOR
+========================= */
+
+#sellerScreen {
+    display: none;
+
+    width: 100%;
+    max-width: 750px;
+
+    margin: auto;
+
+    padding:
+        25px 18px 50px;
+}
+
+
+.top-bar {
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    align-items: center;
+
+    margin-bottom: 25px;
+}
+
+
+.logout-button {
+    border: none;
+
+    background: #e7e7e7;
+
+    padding:
+        10px 15px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+}
+
+
+/* =========================
+   BIENVENIDA
+========================= */
+
+.welcome-card {
+    background: white;
+
+    padding: 22px;
+
+    border-radius: 18px;
+
+    margin-bottom: 20px;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.05);
+}
+
+
+.welcome-card p {
+    color: #777;
+
+    margin-top: 6px;
+}
+
+
+/* =========================
+   CONTADORES
+========================= */
+
+.summary {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+
+.summary-card {
+    background: white;
+
+    padding:
+        15px 5px;
+
+    border-radius: 15px;
+
+    text-align: center;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,.04);
+}
+
+
+.summary-number {
+    font-size: 24px;
+
+    font-weight: bold;
+
+    display: block;
+}
+
+
+.summary-label {
+    font-size: 12px;
+
+    color: #777;
+}
+
+
+/* =========================
+   LEYENDA
+========================= */
+
+.legend {
+    display: flex;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+
+    margin-bottom: 20px;
+
+    font-size: 13px;
+}
+
+
+.legend-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+}
+
+
+.legend-color {
+    width: 14px;
+
+    height: 14px;
+
+    border-radius: 4px;
+}
+
+
+.legend-available {
+    background: #eeeeee;
+}
+
+
+.legend-pending {
+    background: #ffe8a3;
+}
+
+
+.legend-paid {
+    background: #bde7c8;
+}
+
+
+/* =========================
+   TALONARIO
+========================= */
+
+.ticket-section {
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.05);
+}
+
+
+.ticket-section h2 {
+    margin-bottom: 5px;
+}
+
+
+.ticket-section > p {
+    color: #777;
+
+    font-size: 14px;
+
+    margin-bottom: 20px;
+}
+
+
+#ticketGrid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    gap: 10px;
+}
+
+
+.ticket {
+    aspect-ratio: 1;
+
+    border: none;
+
+    border-radius: 12px;
+
+    font-weight: bold;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+
+.ticket:hover {
+    transform:
+        scale(1.05);
+}
+
+
+/* DISPONIBLE */
+
+.available {
+    background: #eeeeee;
+
+    color: #222;
+}
+
+
+/* PENDIENTE */
+
+.pending {
+    background: #ffe8a3;
+
+    color: #6d5200;
+}
+
+
+/* PAGADO */
+
+.paid {
+    background: #bde7c8;
+
+    color: #145c2e;
+}
+
+
+/* =========================
+   MODAL
+========================= */
+
+#ticketModal {
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        rgba(0,0,0,.5);
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 20px;
+}
+
+
+.modal-card {
+    background: white;
+
+    width: 100%;
+
+    max-width: 420px;
+
+    padding: 25px;
+
+    border-radius: 20px;
+}
+
+
+.modal-card h2 {
+    margin-bottom: 20px;
+}
+
+
+.modal-buttons {
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+
+.cancel-button,
+.save-button,
+.release-button {
+    padding: 13px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+}
+
+
+.cancel-button {
+    background: #eee;
+
+    flex: 1;
+}
+
+
+.save-button {
+    background: #222;
+
+    color: white;
+
+    flex: 1;
+}
+
+
+.release-button {
+    display: none;
+
+    width: 100%;
+
+    margin-top: 10px;
+
+    background: #ffe0e0;
+
+    color: #9c2020;
+}
+
+
+/* =========================
+   CELULARES PEQUEÑOS
+========================= */
+
+@media (max-width: 400px) {
+
+    #ticketGrid {
+
+        grid-template-columns:
+            repeat(4, 1fr);
+
+    }
+
+}
+
+
+/* ==============================
+   PANEL DE ADMINISTRACIÓN
+============================== */
+
+.admin-screen {
+  min-height: 100vh;
+  background: #f8f7fa;
+  color: #29252d;
+  font-family: Arial, sans-serif;
+}
+
+.admin-header {
+  background: white;
+  padding: 22px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 1px solid #e9e5ec;
+}
+
+.admin-header h1 {
+  font-size: 24px;
+  margin: 0;
+  color: #c13d77;
+}
+
+.admin-header p {
+  margin: 6px 0 0;
+  color: #777;
+  font-size: 14px;
+}
+
+.admin-logout {
+  background: #c13d77;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 16px;
+  cursor: pointer;
+}
+
+.admin-content {
+  width: 90%;
+  max-width: 1100px;
+  margin: 30px auto;
+}
+
+.admin-welcome {
+  margin-bottom: 30px;
+}
+
+.admin-welcome h2 {
+  margin-bottom: 8px;
+  font-size: 28px;
+}
+
+.admin-welcome p {
+  color: #777;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 20px 0 35px;
+}
+
+.admin-stat-card {
+  background: white;
+  padding: 24px 18px;
+  border-radius: 15px;
+  border: 1px solid #eee8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.admin-stat-card span {
+  font-size: 14px;
+  color: #666;
+}
+
+.admin-stat-card strong {
+  font-size: 32px;
+  color: #c13d77;
+}
+
+.admin-section {
+  background: white;
+  padding: 24px;
+  border-radius: 15px;
+  margin-bottom: 22px;
+  border: 1px solid #eee8f0;
+}
+
+.admin-section h3 {
+  margin-top: 0;
+}
+
+.admin-section p {
+  color: #777;
+  line-height: 1.6;
+}
+
+.admin-empty {
+  padding: 20px 0;
+  text-align: center;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 768px) {
+  .admin-header {
+    padding: 18px;
+  }
+
+  .admin-header h1 {
+    font-size: 19px;
+  }
+
+  .admin-content {
+    width: 92%;
+    margin: 22px auto;
+  }
+
+  .admin-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .admin-stat-card {
+    padding: 18px 14px;
+  }
+
+  .admin-stat-card strong {
+    font-size: 26px;
+  }
+
+  .admin-welcome h2 {
+    font-size: 24px;
+  }
+
+  .admin-section {
+    padding: 18px;
+  }
+}
+
+
+.admin-seller-card {
+    background: #f8f7fa;
+    border: 1px solid #eee8f0;
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 12px;
+}
+
+.admin-seller-card strong {
+    display: block;
+    font-size: 17px;
+    color: #29252d;
+}
+
+.admin-seller-card p {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: #777;
+}
+
+/* TALONARIOS EN ADMINISTRACIÓN */
+
+.admin-seller-card {
+    cursor: pointer;
+}
+
+.admin-seller-card:hover {
+    border-color: #c13d77;
+    background: #fff5f9;
+}
+
+.admin-ticket-detail {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #eee8f0;
+}
+
+.admin-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.admin-back-button {
+    background: #c13d77;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.admin-ticket-grid {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.admin-ticket-number {
+    padding: 12px 0;
+    border: 1px solid #e8e1e7;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #f1f1f1;
+    color: #333;
+}
+
+.admin-ticket-number.available {
+    background: #e6f5e9;
+    color: #216c38;
+}
+
+.admin-ticket-number.pending {
+    background: #fff0c9;
+    color: #805c00;
+}
+
+.admin-ticket-number.paid {
+    background: #f8dce9;
+    color: #a12f62;
+}
+
+.admin-ticket-info {
+    background: #f8f7fa;
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 20px;
+    line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+    .admin-ticket-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+/* MENÚ DEL PERFIL COMBINADO */
+
+.admin-seller-menu {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px;
+    background: white;
+    border-bottom: 1px solid #eee8f0;
+}
+
+.admin-seller-menu button {
+    border: 1px solid #c13d77;
+    background: white;
+    color: #c13d77;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.admin-seller-menu button.active {
+    background: #c13d77;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .admin-seller-menu {
+        flex-wrap: wrap;
+    }
+
+    .admin-seller-menu button {
+        flex: 1;
+        min-width: 130px;
+    }
+}
+
+/* =========================
+   SORTEO DE LA RIFA
+========================= */
+
+.raffle-card {
+    background: #ffffff;
+    border: 1px solid #f1d5df;
+    border-radius: 16px;
+    padding: 22px;
+    margin-top: 18px;
+    text-align: center;
+}
+
+.raffle-card h4 {
+    margin-bottom: 12px;
+    font-size: 17px;
+}
+
+.raffle-card p {
+    margin-bottom: 18px;
+    line-height: 1.5;
+}
+
+.raffle-card button {
+    background: #da1b61;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.raffle-card button:hover:not(:disabled) {
+    background: #b81651;
+}
+
+.raffle-card button:disabled {
+    background: #d8d8d8;
+    color: #777777;
+    cursor: not-allowed;
+}
+
+#raffleMessage {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 14px;
+}

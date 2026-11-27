@@ -1,0 +1,530 @@
+/* =========================
+   CONFIGURACIÓN
+========================= */
+import { auth } from "./firebase-config.js";
+
+import {
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+
+const TOTAL_TICKETS = 60;
+
+let selectedTicket = null;
+
+
+/* =========================
+   CARGAR DATOS
+========================= */
+
+let tickets = {};
+
+/* =========================
+   LOGIN
+========================= */
+
+async function login() {
+
+    const email = document
+        .getElementById("username")
+        .value.trim();
+
+    const password = document
+        .getElementById("password")
+        .value;
+
+    if (!email || !password) {
+        alert("Ingresa tu correo y contraseña.");
+        return;
+    }
+
+    try {
+
+        await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
+    } catch (error) {
+
+        console.error("Error de acceso:", error.code);
+
+        alert(
+            "No pudimos iniciar sesión. Revisa tu correo y contraseña."
+        );
+
+    }
+
+}
+
+onAuthStateChanged(auth, (user) => {
+
+    if (user) {
+
+        // Cargar únicamente los datos locales
+        // asociados a esta cuenta.
+        tickets = JSON.parse(
+            localStorage.getItem("rifaTickets_" + user.uid)
+        ) || {};
+
+        document.getElementById("loginScreen")
+            .style.display = "none";
+
+        document.getElementById("sellerScreen")
+            .style.display = "block";
+
+        document.getElementById("sellerName")
+            .textContent = user.email.split("@")[0];
+
+        createTickets();
+
+    } else {
+
+        tickets = {};
+
+        closeModal();
+
+        document.getElementById("sellerScreen")
+            .style.display = "none";
+
+        document.getElementById("loginScreen")
+            .style.display = "flex";
+
+        document.getElementById("username").value = "";
+        document.getElementById("password").value = "";
+
+    }
+
+});
+
+
+/* =========================
+   CREAR TALONARIO
+========================= */
+
+function createTickets() {
+
+    const grid =
+        document.getElementById(
+            "ticketGrid"
+        );
+
+
+    grid.innerHTML = "";
+
+
+    for (
+        let number = 1;
+        number <= TOTAL_TICKETS;
+        number++
+    ) {
+
+        const button =
+            document.createElement(
+                "button"
+            );
+
+
+        button.textContent =
+            number;
+
+
+        button.classList.add(
+            "ticket"
+        );
+
+
+        if (!tickets[number]) {
+
+            button.classList.add(
+                "available"
+            );
+
+        }
+
+        else if (
+            tickets[number].status ===
+            "pending"
+        ) {
+
+            button.classList.add(
+                "pending"
+            );
+
+        }
+
+        else if (
+            tickets[number].status ===
+            "paid"
+        ) {
+
+            button.classList.add(
+                "paid"
+            );
+
+        }
+
+
+        button.onclick =
+            function () {
+
+                openTicket(number);
+
+            };
+
+
+        grid.appendChild(
+            button
+        );
+
+    }
+
+
+    updateSummary();
+
+}
+
+
+/* =========================
+   ABRIR BOLETO
+========================= */
+
+function openTicket(number) {
+
+    selectedTicket =
+        number;
+
+
+    document
+    .getElementById(
+        "selectedTicket"
+    )
+    .textContent =
+        number;
+
+
+    const ticket =
+        tickets[number];
+
+
+    if (ticket) {
+
+        document
+        .getElementById(
+            "buyerName"
+        )
+        .value =
+            ticket.name;
+
+
+        document
+        .getElementById(
+            "buyerPhone"
+        )
+        .value =
+            ticket.phone;
+
+
+        document
+        .getElementById(
+            "ticketStatus"
+        )
+        .value =
+            ticket.status;
+
+
+        document
+        .getElementById(
+            "releaseButton"
+        )
+        .style.display =
+            "block";
+
+    }
+
+    else {
+
+        document
+        .getElementById(
+            "buyerName"
+        )
+        .value = "";
+
+
+        document
+        .getElementById(
+            "buyerPhone"
+        )
+        .value = "";
+
+
+        document
+        .getElementById(
+            "ticketStatus"
+        )
+        .value =
+            "pending";
+
+
+        document
+        .getElementById(
+            "releaseButton"
+        )
+        .style.display =
+            "none";
+
+    }
+
+
+    document
+    .getElementById(
+        "ticketModal"
+    )
+    .style.display =
+        "flex";
+
+}
+
+
+/* =========================
+   CERRAR MODAL
+========================= */
+
+function closeModal() {
+
+    document
+    .getElementById(
+        "ticketModal"
+    )
+    .style.display =
+        "none";
+
+
+    selectedTicket =
+        null;
+
+}
+
+
+/* =========================
+   GUARDAR BOLETO
+========================= */
+
+function saveTicket() {
+
+    const buyerName =
+        document
+        .getElementById(
+            "buyerName"
+        )
+        .value
+        .trim();
+
+
+    const buyerPhone =
+        document
+        .getElementById(
+            "buyerPhone"
+        )
+        .value
+        .trim();
+
+
+    const status =
+        document
+        .getElementById(
+            "ticketStatus"
+        )
+        .value;
+
+
+    if (
+        buyerName === ""
+    ) {
+
+        alert(
+            "Escribe el nombre del comprador."
+        );
+
+        return;
+
+    }
+
+
+    tickets[selectedTicket] = {
+
+        name:
+            buyerName,
+
+        phone:
+            buyerPhone,
+
+        status:
+            status
+
+    };
+
+
+    saveData();
+
+    closeModal();
+
+    createTickets();
+
+}
+
+
+/* =========================
+   LIBERAR BOLETO
+========================= */
+
+function releaseTicket() {
+
+    const confirmation =
+        confirm(
+            "¿Seguro que quieres liberar el boleto #" +
+            selectedTicket +
+            "?"
+        );
+
+
+    if (!confirmation) {
+
+        return;
+
+    }
+
+
+    delete tickets[
+        selectedTicket
+    ];
+
+
+    saveData();
+
+    closeModal();
+
+    createTickets();
+
+}
+
+
+/* =========================
+   GUARDAR DATOS
+========================= */
+
+function saveData() {
+
+    const user = auth.currentUser;
+
+    if (!user) {
+        return;
+    }
+
+    localStorage.setItem(
+        "rifaTickets_" + user.uid,
+        JSON.stringify(tickets)
+    );
+
+}
+
+/* =========================
+   CONTADORES
+========================= */
+
+function updateSummary() {
+
+    let pending = 0;
+
+    let paid = 0;
+
+
+    Object
+    .values(tickets)
+    .forEach(
+        function(ticket) {
+
+            if (
+                ticket.status ===
+                "pending"
+            ) {
+
+                pending++;
+
+            }
+
+
+            if (
+                ticket.status ===
+                "paid"
+            ) {
+
+                paid++;
+
+            }
+
+        }
+    );
+
+
+    const available =
+        TOTAL_TICKETS -
+        pending -
+        paid;
+
+
+    document
+    .getElementById(
+        "availableCount"
+    )
+    .textContent =
+        available;
+
+
+    document
+    .getElementById(
+        "pendingCount"
+    )
+    .textContent =
+        pending;
+
+
+    document
+    .getElementById(
+        "paidCount"
+    )
+    .textContent =
+        paid;
+
+}
+
+
+/* =========================
+   CERRAR SESIÓN
+========================= */
+
+async function logout() {
+
+    try {
+
+        await signOut(auth);
+
+    } catch (error) {
+
+        console.error("Error al cerrar sesión:", error);
+
+        alert("No se pudo cerrar la sesión.");
+
+    }
+
+}
+
+window.login = login;
+window.logout = logout;
+window.openTicket = openTicket;
+window.closeModal = closeModal;
+window.saveTicket = saveTicket;
+window.releaseTicket = releaseTicket;
+
